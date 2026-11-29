@@ -11,14 +11,14 @@ A full-stack expense tracking application built with React, FastAPI, and SQLite,
 
 ### Published API
 
-![WSO2 API Publisher](screenshots/wso2-publisher.png)
+![WSO2 API Publisher](screenshots/wso2publisher.png)
 
 ### Application-Level Rate Limiting
 
 The API was tested with a 10PerMin application
 throttling policy.
 
-![WSO2 Throttling Test](screenshots/throttling-test.png)
+![WSO2 Throttling Test](screenshots/throttlingtest.png)
 
 
 
