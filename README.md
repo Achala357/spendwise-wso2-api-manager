@@ -2,6 +2,26 @@
 
 A full-stack expense tracking application built with React, FastAPI, and SQLite, integrated with WSO2 API Manager for API management, OAuth 2.0 authentication, subscription management, and request throttling.
 
+
+## Dashboard Preview
+
+![SpendWise Dashboard](screenshots/dashboard.png)
+
+## WSO2 API Manager Integration
+
+### Published API
+
+![WSO2 API Publisher](screenshots/wso2-publisher.png)
+
+### Application-Level Rate Limiting
+
+The API was tested with a 10PerMin application
+throttling policy.
+
+![WSO2 Throttling Test](screenshots/throttling-test.png)
+
+
+
 ## Features
 
 - Add, view, and delete expenses
