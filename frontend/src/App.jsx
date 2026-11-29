@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 import {
   Wallet, Plus, Trash2, TrendingUp,
@@ -54,9 +54,34 @@ function App() {
     }
   }
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+useEffect(() => {
+  async function loadInitialData() {
+    try {
+      const [expensesResponse, summaryResponse] =
+        await Promise.all([
+          fetch(`${API_URL}/expenses`),
+          fetch(`${API_URL}/expenses/summary`)
+        ]);
+
+      if (!expensesResponse.ok || !summaryResponse.ok) {
+        throw new Error("Failed to retrieve expense data");
+      }
+
+      const expenseData = await expensesResponse.json();
+      const summaryData = await summaryResponse.json();
+
+      setExpenses(expenseData);
+      setSummary(summaryData);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  loadInitialData();
+}, []);
+
 
   async function addExpense(event) {
     event.preventDefault();
@@ -377,7 +402,7 @@ function App() {
         </section>
 
         <footer className="footer">
-          SpendWise · Powered by FastAPI and SQLite
+          SpendWise Â· Powered by FastAPI and SQLite
         </footer>
       </main>
     </div>

@@ -100,6 +100,13 @@ python -m pip install -r requirements.txt
 
 ### 2. Configure WSO2
 
+Before importing the OpenAPI specification, start the
+FastAPI backend from the backend directory:
+
+```powershell
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
 Start WSO2 API Manager and open the API Publisher at:
 
 `https://localhost:9443/publisher`
